@@ -28,10 +28,9 @@ class S {
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<S> load(Locale locale) {
-    final name =
-        (locale.countryCode?.isEmpty ?? false)
-            ? locale.languageCode
-            : locale.toString();
+    final name = (locale.countryCode?.isEmpty ?? false)
+        ? locale.languageCode
+        : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
@@ -1636,6 +1635,1006 @@ class S {
   /// `Sponsor`
   String get sponsor_page {
     return Intl.message('Sponsor', name: 'sponsor_page', desc: '', args: []);
+  }
+
+  /// `Load Demo Cluster`
+  String get load_demo_cluster {
+    return Intl.message(
+      'Load Demo Cluster',
+      name: 'load_demo_cluster',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading demo cluster...`
+  String get demo_cluster_loading {
+    return Intl.message(
+      'Loading demo cluster...',
+      name: 'demo_cluster_loading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Demo cluster loaded`
+  String get demo_cluster_loaded {
+    return Intl.message(
+      'Demo cluster loaded',
+      name: 'demo_cluster_loaded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Demo`
+  String get demo_cluster_indicator {
+    return Intl.message(
+      'Demo',
+      name: 'demo_cluster_indicator',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Read-only`
+  String get readonly_indicator {
+    return Intl.message(
+      'Read-only',
+      name: 'readonly_indicator',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cannot connect to demo server, using offline demo.`
+  String get demo_cluster_network_error {
+    return Intl.message(
+      'Cannot connect to demo server, using offline demo.',
+      name: 'demo_cluster_network_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Demo configuration decryption failed, please try again later.`
+  String get demo_cluster_decrypt_error {
+    return Intl.message(
+      'Demo configuration decryption failed, please try again later.',
+      name: 'demo_cluster_decrypt_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quickly experience K8zDev features without configuring a real cluster`
+  String get demo_cluster_description {
+    return Intl.message(
+      'Quickly experience K8zDev features without configuring a real cluster',
+      name: 'demo_cluster_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group`
+  String get crd_group {
+    return Intl.message('Group', name: 'crd_group', desc: '', args: []);
+  }
+
+  /// `Stored Versions`
+  String get crd_storedVersions {
+    return Intl.message(
+      'Stored Versions',
+      name: 'crd_storedVersions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scope`
+  String get crd_scope {
+    return Intl.message('Scope', name: 'crd_scope', desc: '', args: []);
+  }
+
+  /// `Plural`
+  String get crd_plural {
+    return Intl.message('Plural', name: 'crd_plural', desc: '', args: []);
+  }
+
+  /// `Singular`
+  String get crd_singular {
+    return Intl.message('Singular', name: 'crd_singular', desc: '', args: []);
+  }
+
+  /// `Categories`
+  String get crd_categories {
+    return Intl.message(
+      'Categories',
+      name: 'crd_categories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Short Names`
+  String get crd_shortNames {
+    return Intl.message(
+      'Short Names',
+      name: 'crd_shortNames',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Versions`
+  String get crd_versions {
+    return Intl.message('Versions', name: 'crd_versions', desc: '', args: []);
+  }
+
+  /// `Storage Version`
+  String get crd_storageVersion {
+    return Intl.message(
+      'Storage Version',
+      name: 'crd_storageVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OS Image`
+  String get os_image {
+    return Intl.message('OS Image', name: 'os_image', desc: '', args: []);
+  }
+
+  /// `Architecture`
+  String get architecture {
+    return Intl.message(
+      'Architecture',
+      name: 'architecture',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kernel Version`
+  String get kernel_version {
+    return Intl.message(
+      'Kernel Version',
+      name: 'kernel_version',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Container Runtime Version`
+  String get container_runtime_version {
+    return Intl.message(
+      'Container Runtime Version',
+      name: 'container_runtime_version',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kubelet Version`
+  String get kubelet_version {
+    return Intl.message(
+      'Kubelet Version',
+      name: 'kubelet_version',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OS Type`
+  String get os_type {
+    return Intl.message('OS Type', name: 'os_type', desc: '', args: []);
+  }
+
+  /// `Pod CIDR`
+  String get pod_cidr {
+    return Intl.message('Pod CIDR', name: 'pod_cidr', desc: '', args: []);
+  }
+
+  /// `Unschedulable`
+  String get unschedulable {
+    return Intl.message(
+      'Unschedulable',
+      name: 'unschedulable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Capacity`
+  String get capacity {
+    return Intl.message('Capacity', name: 'capacity', desc: '', args: []);
+  }
+
+  /// `Allocatable`
+  String get allocatable {
+    return Intl.message('Allocatable', name: 'allocatable', desc: '', args: []);
+  }
+
+  /// `Conditions`
+  String get conditions {
+    return Intl.message('Conditions', name: 'conditions', desc: '', args: []);
+  }
+
+  /// `Pod CIDRs`
+  String get pod_cidrs {
+    return Intl.message('Pod CIDRs', name: 'pod_cidrs', desc: '', args: []);
+  }
+
+  /// `Provider ID`
+  String get provider_id {
+    return Intl.message('Provider ID', name: 'provider_id', desc: '', args: []);
+  }
+
+  /// `Reason`
+  String get reason {
+    return Intl.message('Reason', name: 'reason', desc: '', args: []);
+  }
+
+  /// `Provisioner`
+  String get provisioner {
+    return Intl.message('Provisioner', name: 'provisioner', desc: '', args: []);
+  }
+
+  /// `Reclaim Policy`
+  String get reclaim_policy {
+    return Intl.message(
+      'Reclaim Policy',
+      name: 'reclaim_policy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Volume Binding Mode`
+  String get volume_binding_mode {
+    return Intl.message(
+      'Volume Binding Mode',
+      name: 'volume_binding_mode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow Volume Expansion`
+  String get allow_volume_expansion {
+    return Intl.message(
+      'Allow Volume Expansion',
+      name: 'allow_volume_expansion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mount Options`
+  String get mount_options {
+    return Intl.message(
+      'Mount Options',
+      name: 'mount_options',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Parameters`
+  String get parameters {
+    return Intl.message('Parameters', name: 'parameters', desc: '', args: []);
+  }
+
+  /// `Allowed Topologies`
+  String get allowed_topologies {
+    return Intl.message(
+      'Allowed Topologies',
+      name: 'allowed_topologies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Capacity`
+  String get pv_capacity {
+    return Intl.message('Capacity', name: 'pv_capacity', desc: '', args: []);
+  }
+
+  /// `Access Modes`
+  String get pv_access_modes {
+    return Intl.message(
+      'Access Modes',
+      name: 'pv_access_modes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reclaim Policy`
+  String get pv_reclaim_policy {
+    return Intl.message(
+      'Reclaim Policy',
+      name: 'pv_reclaim_policy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Claim`
+  String get pv_claim {
+    return Intl.message('Claim', name: 'pv_claim', desc: '', args: []);
+  }
+
+  /// `Reason`
+  String get pv_reason {
+    return Intl.message('Reason', name: 'pv_reason', desc: '', args: []);
+  }
+
+  /// `Mount Options`
+  String get pv_mount_options {
+    return Intl.message(
+      'Mount Options',
+      name: 'pv_mount_options',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Volume Mode`
+  String get pv_volume_mode {
+    return Intl.message(
+      'Volume Mode',
+      name: 'pv_volume_mode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Node Affinity`
+  String get pv_node_affinity {
+    return Intl.message(
+      'Node Affinity',
+      name: 'pv_node_affinity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Capacity Details`
+  String get pv_capacity_details {
+    return Intl.message(
+      'Capacity Details',
+      name: 'pv_capacity_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show`
+  String get pv_show {
+    return Intl.message('Show', name: 'pv_show', desc: '', args: []);
+  }
+
+  /// `Volume Name`
+  String get volume_name {
+    return Intl.message('Volume Name', name: 'volume_name', desc: '', args: []);
+  }
+
+  /// `Volume Mode`
+  String get volume_mode {
+    return Intl.message('Volume Mode', name: 'volume_mode', desc: '', args: []);
+  }
+
+  /// `Access Modes`
+  String get access_modes {
+    return Intl.message(
+      'Access Modes',
+      name: 'access_modes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason`
+  String get event_reason {
+    return Intl.message('Reason', name: 'event_reason', desc: '', args: []);
+  }
+
+  /// `Message`
+  String get event_message {
+    return Intl.message('Message', name: 'event_message', desc: '', args: []);
+  }
+
+  /// `Count`
+  String get event_count {
+    return Intl.message('Count', name: 'event_count', desc: '', args: []);
+  }
+
+  /// `Involved Object`
+  String get event_involved_object {
+    return Intl.message(
+      'Involved Object',
+      name: 'event_involved_object',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Object UID`
+  String get event_object_uid {
+    return Intl.message(
+      'Object UID',
+      name: 'event_object_uid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `First Timestamp`
+  String get event_first_timestamp {
+    return Intl.message(
+      'First Timestamp',
+      name: 'event_first_timestamp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last Timestamp`
+  String get event_last_timestamp {
+    return Intl.message(
+      'Last Timestamp',
+      name: 'event_last_timestamp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Event Time`
+  String get event_event_time {
+    return Intl.message(
+      'Event Time',
+      name: 'event_event_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Series Count`
+  String get event_series_count {
+    return Intl.message(
+      'Series Count',
+      name: 'event_series_count',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Series Last Observed`
+  String get event_series_last_observed {
+    return Intl.message(
+      'Series Last Observed',
+      name: 'event_series_last_observed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reporting Component`
+  String get event_reporting_component {
+    return Intl.message(
+      'Reporting Component',
+      name: 'event_reporting_component',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reporting Instance`
+  String get event_reporting_instance {
+    return Intl.message(
+      'Reporting Instance',
+      name: 'event_reporting_instance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Source Component`
+  String get event_source_component {
+    return Intl.message(
+      'Source Component',
+      name: 'event_source_component',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Source Host`
+  String get event_source_host {
+    return Intl.message(
+      'Source Host',
+      name: 'event_source_host',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Action`
+  String get event_action {
+    return Intl.message('Action', name: 'event_action', desc: '', args: []);
+  }
+
+  /// `Welcome to K8Z!`
+  String get guide_step_1_title {
+    return Intl.message(
+      'Welcome to K8Z!',
+      name: 'guide_step_1_title',
+      desc: 'Title for the first onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `Let's quickly explore the main features of K8Z.`
+  String get guide_step_1_desc {
+    return Intl.message(
+      'Let\'s quickly explore the main features of K8Z.',
+      name: 'guide_step_1_desc',
+      desc:
+          'Description for the first onboarding guide step - introduction to K8Z',
+      args: [],
+    );
+  }
+
+  /// `Workloads Overview`
+  String get guide_step_2_title {
+    return Intl.message(
+      'Workloads Overview',
+      name: 'guide_step_2_title',
+      desc: 'Title for the second onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `Here you can see all workload resources: Pods, Deployments, DaemonSets, and StatefulSets. Click any type to see resources.`
+  String get guide_step_2_desc {
+    return Intl.message(
+      'Here you can see all workload resources: Pods, Deployments, DaemonSets, and StatefulSets. Click any type to see resources.',
+      name: 'guide_step_2_desc',
+      desc:
+          'Description for the second onboarding guide step - explaining workload types',
+      args: [],
+    );
+  }
+
+  /// `Pod List`
+  String get guide_step_3_title {
+    return Intl.message(
+      'Pod List',
+      name: 'guide_step_3_title',
+      desc: 'Title for the third onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `View all pods in your cluster. Swipe right for more actions (details, logs, terminal), swipe left to delete.`
+  String get guide_step_3_desc {
+    return Intl.message(
+      'View all pods in your cluster. Swipe right for more actions (details, logs, terminal), swipe left to delete.',
+      name: 'guide_step_3_desc',
+      desc:
+          'Description for the third onboarding guide step - explaining pod swipe gestures',
+      args: [],
+    );
+  }
+
+  /// `Pod Details`
+  String get guide_step_4_title {
+    return Intl.message(
+      'Pod Details',
+      name: 'guide_step_4_title',
+      desc: 'Title for the fourth onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `View YAML configuration, real-time logs, and open a terminal. This page shows the detailed information for the '{podName}' pod in namespace '{podNamespace}'.`
+  String guide_step_4_desc(String podName, String podNamespace) {
+    return Intl.message(
+      'View YAML configuration, real-time logs, and open a terminal. This page shows the detailed information for the \'$podName\' pod in namespace \'$podNamespace\'.',
+      name: 'guide_step_4_desc',
+      desc:
+          'Description for the fourth onboarding guide step - explaining pod details',
+      args: [podName, podNamespace],
+    );
+  }
+
+  /// `Resources Menu`
+  String get guide_step_5_title {
+    return Intl.message(
+      'Resources Menu',
+      name: 'guide_step_5_title',
+      desc: 'Title for the fifth onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `Access additional Kubernetes resources: Config (ConfigMaps, Secrets), Storage (PVs, PVCs, StorageClass), and Networking (Services, Ingresses).`
+  String get guide_step_5_desc {
+    return Intl.message(
+      'Access additional Kubernetes resources: Config (ConfigMaps, Secrets), Storage (PVs, PVCs, StorageClass), and Networking (Services, Ingresses).',
+      name: 'guide_step_5_desc',
+      desc:
+          'Description for the fifth onboarding guide step - explaining resources menu',
+      args: [],
+    );
+  }
+
+  /// `Nodes List`
+  String get guide_step_6_title {
+    return Intl.message(
+      'Nodes List',
+      name: 'guide_step_6_title',
+      desc: 'Title for the sixth onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `View all cluster nodes. Swipe right to see node details, swipe left to cordon/uncordon the node.`
+  String get guide_step_6_desc {
+    return Intl.message(
+      'View all cluster nodes. Swipe right to see node details, swipe left to cordon/uncordon the node.',
+      name: 'guide_step_6_desc',
+      desc:
+          'Description for the sixth onboarding guide step - explaining node swipe gestures',
+      args: [],
+    );
+  }
+
+  /// `Node Details`
+  String get guide_step_7_title {
+    return Intl.message(
+      'Node Details',
+      name: 'guide_step_7_title',
+      desc: 'Title for the seventh onboarding guide step',
+      args: [],
+    );
+  }
+
+  /// `Monitor node status, resource usage (CPU/memory), and view pods running on this node.`
+  String get guide_step_7_desc {
+    return Intl.message(
+      'Monitor node status, resource usage (CPU/memory), and view pods running on this node.',
+      name: 'guide_step_7_desc',
+      desc:
+          'Description for the seventh onboarding guide step - explaining node details',
+      args: [],
+    );
+  }
+
+  /// `Guide Complete!`
+  String get guide_step_8_title {
+    return Intl.message(
+      'Guide Complete!',
+      name: 'guide_step_8_title',
+      desc: 'Title for the eighth onboarding guide step - completion message',
+      args: [],
+    );
+  }
+
+  /// `You've completed the onboarding guide! Feel free to explore further. Access help documentation anytime from settings.`
+  String get guide_step_8_desc {
+    return Intl.message(
+      'You\'ve completed the onboarding guide! Feel free to explore further. Access help documentation anytime from settings.',
+      name: 'guide_step_8_desc',
+      desc:
+          'Description for the eighth onboarding guide step - completion description',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get guide_button_next {
+    return Intl.message(
+      'Next',
+      name: 'guide_button_next',
+      desc: 'Button label for moving to the next step in the onboarding guide',
+      args: [],
+    );
+  }
+
+  /// `Skip`
+  String get guide_button_skip {
+    return Intl.message(
+      'Skip',
+      name: 'guide_button_skip',
+      desc: 'Button label for skipping the onboarding guide',
+      args: [],
+    );
+  }
+
+  /// `Back`
+  String get guide_button_back {
+    return Intl.message(
+      'Back',
+      name: 'guide_button_back',
+      desc:
+          'Button label for moving to the previous step in the onboarding guide',
+      args: [],
+    );
+  }
+
+  /// `Complete`
+  String get guide_button_complete {
+    return Intl.message(
+      'Complete',
+      name: 'guide_button_complete',
+      desc:
+          'Button label for completing the onboarding guide on the final step',
+      args: [],
+    );
+  }
+
+  /// `Replay Onboarding Guide`
+  String get settings_replay_guide {
+    return Intl.message(
+      'Replay Onboarding Guide',
+      name: 'settings_replay_guide',
+      desc: 'Menu option in settings to replay the onboarding guide',
+      args: [],
+    );
+  }
+
+  /// `Restart Guide`
+  String get settings_restart_guide_title {
+    return Intl.message(
+      'Restart Guide',
+      name: 'settings_restart_guide_title',
+      desc: 'Dialog title when restarting the onboarding guide',
+      args: [],
+    );
+  }
+
+  /// `Do you want to reset the onboarding guide completion status?`
+  String get settings_restart_guide_msg {
+    return Intl.message(
+      'Do you want to reset the onboarding guide completion status?',
+      name: 'settings_restart_guide_msg',
+      desc: 'Dialog message when confirming guide restart',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get settings_reset {
+    return Intl.message(
+      'Reset',
+      name: 'settings_reset',
+      desc: 'Button label to reset the guide',
+      args: [],
+    );
+  }
+
+  /// `Onboarding guide has been reset`
+  String get settings_guide_reset_success {
+    return Intl.message(
+      'Onboarding guide has been reset',
+      name: 'settings_guide_reset_success',
+      desc: 'Success message after resetting the onboarding guide',
+      args: [],
+    );
+  }
+
+  /// `k8z Pro`
+  String get proDialogTitle {
+    return Intl.message('k8z Pro', name: 'proDialogTitle', desc: '', args: []);
+  }
+
+  /// `{featureName} requires a Pro subscription`
+  String proDialogFeatureLocked(String featureName) {
+    return Intl.message(
+      '$featureName requires a Pro subscription',
+      name: 'proDialogFeatureLocked',
+      desc: '',
+      args: [featureName],
+    );
+  }
+
+  /// `Pro Features:`
+  String get proDialogBenefitsTitle {
+    return Intl.message(
+      'Pro Features:',
+      name: 'proDialogBenefitsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get proDialogCancel {
+    return Intl.message('Cancel', name: 'proDialogCancel', desc: '', args: []);
+  }
+
+  /// `View Pro Plans`
+  String get proDialogViewPlans {
+    return Intl.message(
+      'View Pro Plans',
+      name: 'proDialogViewPlans',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlimited cluster access`
+  String get proBenefitUnlimitedClusters {
+    return Intl.message(
+      'Unlimited cluster access',
+      name: 'proBenefitUnlimitedClusters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Node Shell access`
+  String get proBenefitNodeShell {
+    return Intl.message(
+      'Node Shell access',
+      name: 'proBenefitNodeShell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `YAML editing and Apply`
+  String get proBenefitYamlEdit {
+    return Intl.message(
+      'YAML editing and Apply',
+      name: 'proBenefitYamlEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Historical log search`
+  String get proBenefitLogSearch {
+    return Intl.message(
+      'Historical log search',
+      name: 'proBenefitLogSearch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Custom dashboard`
+  String get proBenefitCustomDashboard {
+    return Intl.message(
+      'Custom dashboard',
+      name: 'proBenefitCustomDashboard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Priority support`
+  String get proBenefitSupport {
+    return Intl.message(
+      'Priority support',
+      name: 'proBenefitSupport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlock Everything`
+  String get proUnlockTitle {
+    return Intl.message(
+      'Unlock Everything',
+      name: 'proUnlockTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlock Full Power of Kubernetes Management`
+  String get proHeadline {
+    return Intl.message(
+      'Unlock Full Power of Kubernetes Management',
+      name: 'proHeadline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage unlimited clusters and access advanced features`
+  String get proDescription {
+    return Intl.message(
+      'Manage unlimited clusters and access advanced features',
+      name: 'proDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Best Value`
+  String get proBestValue {
+    return Intl.message('Best Value', name: 'proBestValue', desc: '', args: []);
+  }
+
+  /// `Unlock Everything Now`
+  String get proUnlockNow {
+    return Intl.message(
+      'Unlock Everything Now',
+      name: 'proUnlockNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pro`
+  String get proSettingsTitle {
+    return Intl.message('Pro', name: 'proSettingsTitle', desc: '', args: []);
+  }
+
+  /// `Free to try Pro`
+  String get proFree {
+    return Intl.message('Free to try Pro', name: 'proFree', desc: '', args: []);
+  }
+
+  /// `Pro`
+  String get proPro {
+    return Intl.message('Pro', name: 'proPro', desc: '', args: []);
+  }
+
+  /// `Unlimited Clusters`
+  String get comparisonFeatureUnlimitedClusters {
+    return Intl.message(
+      'Unlimited Clusters',
+      name: 'comparisonFeatureUnlimitedClusters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Node Shell Access`
+  String get comparisonFeatureNodeShell {
+    return Intl.message(
+      'Node Shell Access',
+      name: 'comparisonFeatureNodeShell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `YAML Edit & Apply`
+  String get comparisonFeatureYamlEdit {
+    return Intl.message(
+      'YAML Edit & Apply',
+      name: 'comparisonFeatureYamlEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Basic Cluster Monitoring`
+  String get comparisonFeatureMonitoring {
+    return Intl.message(
+      'Basic Cluster Monitoring',
+      name: 'comparisonFeatureMonitoring',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Workloads`
+  String get comparisonFeatureViewWorkloads {
+    return Intl.message(
+      'View Workloads',
+      name: 'comparisonFeatureViewWorkloads',
+      desc: '',
+      args: [],
+    );
   }
 }
 

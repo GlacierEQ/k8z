@@ -15,6 +15,8 @@ import 'package:k8zdev/services/k8z_native.dart';
 import 'package:k8zdev/services/k8z_service.dart';
 import 'package:k8zdev/widgets/namespace.dart';
 import 'package:k8zdev/widgets/widgets.dart';
+import 'package:k8zdev/services/readonly_restriction_service.dart';
+import 'package:k8zdev/models/guide_keys.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -28,9 +30,38 @@ class ClusterHomePage extends StatefulWidget {
 
 class _ClusterHomePageState extends State<ClusterHomePage> {
   final eventNumber = 5;
+
+  @override
+  void initState() {
+    super.initState();
+    // Note: Onboarding guide is now triggered from the cluster list page (ClustersPage)
+    // Not from this cluster detail page anymore.
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var lang = S.of(context);
+    var ccProvider = Provider.of<CurrentCluster>(context, listen: true);
+
+    return Scaffold(
+      appBar: appBar(context, lang, ccProvider),
+      body: Container(
+        margin: bottomEdge,
+        child: SettingsList(
+          sections: [
+            overview(lang, ccProvider),
+            nodes(lang),
+            events(lang),
+          ],
+        ),
+      ),
+    );
+  }
+
   SettingsSection overview(S lang, CurrentCluster ccProvider) {
     final ns = CurrentCluster.current?.namespace ?? "";
     return SettingsSection(
+      key: GuideKeys.welcomeTargetKey,
       title: Text(lang.overview),
       tiles: [
         SettingsTile(
@@ -286,8 +317,13 @@ class _ClusterHomePageState extends State<ClusterHomePage> {
 
   AppBar appBar(BuildContext context, S lang, CurrentCluster ccProvider) {
     return AppBar(
-      title: InkWell(
-        onLongPress: () {
+      title: Row(
+        children: [
+          Expanded(
+            child: InkWell(
+              onLongPress: ReadOnlyRestrictionService.isReadOnlyCluster(widget.cluster)
+                  ? null
+                  : () {
           showDialog(
               context: context,
               builder: (context) {
@@ -346,27 +382,14 @@ class _ClusterHomePageState extends State<ClusterHomePage> {
                 );
               });
         },
-        child: Text(widget.cluster.name),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    var lang = S.of(context);
-    var ccProvider = Provider.of<CurrentCluster>(context, listen: true);
-
-    return Scaffold(
-      appBar: appBar(context, lang, ccProvider),
-      body: Container(
-        margin: bottomEdge,
-        child: SettingsList(
-          sections: [
-            overview(lang, ccProvider),
-            nodes(lang),
-            events(lang),
+              child: Text(widget.cluster.name),
+            ),
+          ),
+          if (ReadOnlyRestrictionService.isReadOnlyCluster(widget.cluster)) ...[
+            const SizedBox(width: 8),
+            ReadOnlyRestrictionService.getReadOnlyIndicator(widget.cluster) ?? Container(),
           ],
-        ),
+        ],
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -6,9 +7,13 @@ import 'package:k8zdev/common/const.dart';
 import 'package:k8zdev/common/ops.dart';
 import 'package:k8zdev/dao/kube.dart';
 import 'package:k8zdev/generated/l10n.dart';
+import 'package:k8zdev/models/guide_keys.dart';
 import 'package:k8zdev/pages/k8s_list/cluster/create.dart';
 import 'package:k8zdev/providers/current_cluster.dart';
 import 'package:k8zdev/widgets/overview_metrics.dart';
+import 'package:k8zdev/widgets/demo_cluster_indicator.dart';
+import 'package:k8zdev/services/onboarding_guide_service.dart';
+import 'package:k8zdev/services/demo_cluster_service.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -21,6 +26,40 @@ class ClustersPage extends StatefulWidget {
 }
 
 class _ClustersPageState extends State<ClustersPage> {
+  bool _guideTriggered = false;
+
+  /// Start onboarding guide if demo cluster exists and guide is not completed
+  Future<void> _checkAndStartGuide(List<K8zCluster> clusters) async {
+    if (_guideTriggered) return;
+
+    // Check if there's a demo cluster
+    final demoCluster = clusters.firstWhereOrNull(
+      (c) => DemoClusterService.isDemoCluster(c),
+    );
+
+    if (demoCluster == null) return;
+
+    final guideService = Provider.of<OnboardingGuideService>(
+      context,
+      listen: false,
+    );
+
+    // Don't start if guide is already active
+    if (guideService.isGuideActive) {
+      return;
+    }
+
+    // Only start guide if not already completed
+    final isCompleted = await guideService.isGuideCompleted(
+      clusterId: demoCluster.server,
+    );
+
+    if (!isCompleted) {
+      talker.info('[BDD] Starting onboarding guide from cluster list page');
+      _guideTriggered = true;
+      await guideService.startGuide(demoCluster);
+    }
+  }
   Future<void> onDeletePress(BuildContext context, K8zCluster cluster) async {
     final lang = S.of(context);
     final current = CurrentCluster.current;
@@ -90,14 +129,29 @@ class _ClustersPageState extends State<ClustersPage> {
     final ccProvider = Provider.of<CurrentCluster>(context, listen: false);
     return clusters.map((cluster) {
       final tile = SettingsTile.navigation(
-        title: Text(
-          cluster.name,
-          style: const TextStyle(height: 1.5),
+        title: Row(
+          children: [
+            Expanded(
+              child: Text(
+                cluster.name,
+                style: const TextStyle(height: 1.5),
+              ),
+            ),
+            if (cluster.isDemo || cluster.isReadOnly) ...[
+              const SizedBox(width: 8),
+              DemoClusterIndicator(
+                isDemo: cluster.isDemo,
+                isReadOnly: cluster.isReadOnly,
+              ),
+            ],
+          ],
         ),
         value: (current?.name == cluster.name) ? const Text("current") : null,
-        leading: Icon(Icons.computer,
-            color:
-                (current?.name == cluster.name) ? Colors.green : Colors.grey),
+        leading: Icon(
+          cluster.isDemo ? Icons.play_circle_outline : Icons.computer,
+          color: (current?.name == cluster.name) ? Colors.green : 
+                 cluster.isDemo ? Colors.orange : Colors.grey,
+        ),
         onPressed: (context) {
           GoRouter.of(context).pushNamed("cluster_home", extra: cluster);
         },
@@ -185,6 +239,12 @@ class _ClustersPageState extends State<ClustersPage> {
         } else {
           List<K8zCluster> clusters = snapshot.data ?? [];
           talker.info("cluster ${clusters.length}");
+
+          // Trigger onboarding guide if demo cluster exists
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            _checkAndStartGuide(clusters);
+          });
+
           if (clusters.isEmpty) {
             title = Text(lang.add_cluster, style: theme.textTheme.titleLarge);
             body = const ClusterCreatePage(hiddenAppBar: true);
@@ -196,6 +256,7 @@ class _ClustersPageState extends State<ClustersPage> {
               ),
             ];
             body = Container(
+              key: GuideKeys.completedTargetKey,
               padding: EdgeInsets.zero,
               child: SettingsList(
                 sections: [

@@ -6,12 +6,14 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:k8zdev/common/const.dart';
 import 'package:k8zdev/common/ops.dart';
 import 'package:k8zdev/dao/dao.dart';
+import 'package:k8zdev/dao/onboarding_guide.dart';
 import 'package:k8zdev/generated/l10n.dart';
 import 'package:k8zdev/providers/lang.dart';
 import 'package:k8zdev/providers/talker.dart';
 import 'package:k8zdev/providers/theme.dart';
 import 'package:k8zdev/providers/timeout.dart';
 import 'package:k8zdev/widgets/modal.dart';
+import 'package:k8zdev/widgets/pro_settings_tile.dart';
 import 'package:k8zdev/widgets/set_api_timeout.dart';
 import 'package:material_dialogs/widgets/buttons/icon_outline_button.dart';
 import 'package:provider/provider.dart';
@@ -124,6 +126,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
     var list = SettingsList(
       sections: [
+        // Pro section
+        SettingsSection(
+          title: Text(lang.proSettingsTitle),
+          tiles: <SettingsTile>[
+            ProSettingsTile(),
+          ],
+        ),
+
         // theme
         SettingsSection(
           title: Text(lang.appearance),
@@ -161,6 +171,49 @@ class _SettingsPageState extends State<SettingsPage> {
         SettingsSection(
           title: Text(lang.general),
           tiles: <SettingsTile>[
+            // Onboarding guide restart option
+            SettingsTile(
+              leading: const Icon(Icons.replay),
+              title: Text(lang.settings_replay_guide),
+              onPressed: (context) {
+                Dialogs.materialDialog(
+                  context: context,
+                  title: lang.settings_restart_guide_title,
+                  msg: lang.settings_restart_guide_msg,
+                  actionsBuilder: (context) {
+                    return [
+                      IconsOutlineButton(
+                        onPressed: () {
+                          context.pop();
+                        },
+                        text: lang.cancel,
+                        iconColor: Colors.grey,
+                        iconData: Icons.cancel_outlined,
+                        textStyle: const TextStyle(color: Colors.grey),
+                      ),
+                      IconsOutlineButton(
+                        text: lang.settings_reset,
+                        color: Colors.blue,
+                        iconData: Icons.refresh,
+                        iconColor: Colors.white,
+                        textStyle: const TextStyle(color: Colors.white),
+                        onPressed: () async {
+                          // Reset the guide in database using OnboardingGuideDao
+                          await OnboardingGuideDao.resetGuide(
+                              'demo_cluster_onboarding');
+                          context.pop();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(lang.settings_guide_reset_success),
+                            ),
+                          );
+                        },
+                      ),
+                    ];
+                  },
+                );
+              },
+            ),
             SettingsTile.navigation(
               leading: const Icon(Icons.language),
               title: Text(lang.general_language),
@@ -218,13 +271,6 @@ class _SettingsPageState extends State<SettingsPage> {
         SettingsSection(
           title: Text(lang.support),
           tiles: [
-            // sponsor me
-            SettingsTile.navigation(
-              title: Text(lang.sponsorme),
-              leading: const Icon(Icons.monetization_on_outlined),
-              onPressed: (context) =>
-                  GoRouter.of(context).pushNamed("appstore"),
-            ),
             // feedback
             SettingsTile.navigation(
               title: Text(lang.feedback),

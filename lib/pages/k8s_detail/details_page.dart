@@ -7,16 +7,24 @@ import 'package:k8zdev/common/ops.dart';
 import 'package:k8zdev/common/styles.dart';
 import 'package:k8zdev/dao/kube.dart';
 import 'package:k8zdev/generated/l10n.dart';
+import 'package:k8zdev/models/guide_keys.dart';
 import 'package:k8zdev/models/models.dart';
 import 'package:k8zdev/providers/current_cluster.dart';
 import 'package:k8zdev/providers/lang.dart';
 import 'package:k8zdev/services/k8z_native.dart';
 import 'package:k8zdev/services/k8z_service.dart';
 import 'package:k8zdev/widgets/delete_resource.dart';
+import 'package:k8zdev/services/readonly_restriction_service.dart';
 import 'package:k8zdev/widgets/detail_widgets/configmap.dart';
+import 'package:k8zdev/widgets/detail_widgets/crd.dart';
+import 'package:k8zdev/widgets/detail_widgets/events_detail.dart';
+import 'package:k8zdev/widgets/detail_widgets/node.dart';
+import 'package:k8zdev/widgets/detail_widgets/persistentvolume.dart';
 import 'package:k8zdev/widgets/detail_widgets/pod.dart';
+import 'package:k8zdev/widgets/detail_widgets/pvcs.dart';
 import 'package:k8zdev/widgets/detail_widgets/secret.dart';
 import 'package:k8zdev/widgets/detail_widgets/services.dart';
+import 'package:k8zdev/widgets/detail_widgets/storageclass.dart';
 import 'package:k8zdev/widgets/get_logstream.dart';
 import 'package:k8zdev/widgets/get_terminal.dart';
 import 'package:k8zdev/widgets/modal.dart';
@@ -243,37 +251,71 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         ),
       ),
       Actions.delete: TextButton(
-        onPressed: () {
-          showModal(
-            context,
-            DeleteResource(
-              cluster: cluster!,
-              itemUrl: itemUrl,
-              name: widget.name,
-              namespace: widget.namespace!,
-              resource: widget.resource,
-            ),
-          );
-        },
-        child: const Column(
+        onPressed: ReadOnlyRestrictionService.wrapWithReadOnlyCheck(
+          context: context,
+          cluster: cluster,
+          operationName: "删除",
+          callback: () {
+            showModal(
+              context,
+              DeleteResource(
+                cluster: cluster!,
+                itemUrl: itemUrl,
+                name: widget.name,
+                namespace: widget.namespace!,
+                resource: widget.resource,
+              ),
+            );
+          },
+        ),
+        child: Column(
           children: [
-            Icon(Icons.delete),
-            Text("Delete"),
+            Icon(
+              Icons.delete,
+              color: ReadOnlyRestrictionService.isReadOnlyCluster(cluster)
+                  ? Colors.grey
+                  : null,
+            ),
+            Text(
+              "Delete",
+              style: TextStyle(
+                color: ReadOnlyRestrictionService.isReadOnlyCluster(cluster)
+                    ? Colors.grey
+                    : null,
+              ),
+            ),
           ],
         ),
       ),
       Actions.scale: TextButton(
-        onPressed: () {
-          showModal(
-            context,
-            scaleWidget(resp.body["spec"]["replicas"]),
-            minHeight: 200,
-          );
-        },
+        onPressed: ReadOnlyRestrictionService.wrapWithReadOnlyCheck(
+          context: context,
+          cluster: cluster,
+          operationName: lang.scale,
+          callback: () {
+            showModal(
+              context,
+              scaleWidget(resp.body["spec"]["replicas"]),
+              minHeight: 200,
+            );
+          },
+        ),
         child: Column(
           children: [
-            const Icon(Icons.add_circle_sharp),
-            Text(lang.scale),
+            Icon(
+              Icons.add_circle_sharp,
+              color: ReadOnlyRestrictionService.isReadOnlyCluster(cluster)
+                  ? Colors.grey
+                  : null,
+            ),
+            Text(
+              lang.scale,
+              style: TextStyle(
+                color: ReadOnlyRestrictionService.isReadOnlyCluster(cluster)
+                    ? Colors.grey
+                    : null,
+              ),
+            ),
           ],
         ),
       ),
@@ -311,24 +353,42 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         ),
       ),
       Actions.terminal: TextButton(
-        onPressed: () {
-          final pod = IoK8sApiCoreV1Pod.fromJson(resp.body);
-          final list =
-              pod?.spec?.containers.map((container) => container.name).toList();
-          showModal(
-            context,
-            GetTerminal(
-              name: widget.name,
-              namespace: widget.namespace ?? "default",
-              containers: list ?? [],
-              cluster: cluster!,
-            ),
-          );
-        },
+        onPressed: ReadOnlyRestrictionService.wrapWithReadOnlyCheck(
+          context: context,
+          cluster: cluster,
+          operationName: lang.terminal,
+          callback: () {
+            final pod = IoK8sApiCoreV1Pod.fromJson(resp.body);
+            final list = pod?.spec?.containers
+                .map((container) => container.name)
+                .toList();
+            showModal(
+              context,
+              GetTerminal(
+                name: widget.name,
+                namespace: widget.namespace ?? "default",
+                containers: list ?? [],
+                cluster: cluster!,
+              ),
+            );
+          },
+        ),
         child: Column(
           children: [
-            const Icon(Icons.terminal),
-            Text(lang.terminal),
+            Icon(
+              Icons.terminal,
+              color: ReadOnlyRestrictionService.isReadOnlyCluster(cluster)
+                  ? Colors.grey
+                  : null,
+            ),
+            Text(
+              lang.terminal,
+              style: TextStyle(
+                color: ReadOnlyRestrictionService.isReadOnlyCluster(cluster)
+                    ? Colors.grey
+                    : null,
+              ),
+            ),
           ],
         ),
       ),
@@ -406,6 +466,11 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
     final ownerReferences = metadata.ownerReferences;
 
     return SettingsSection(
+      key: widget.resource == 'pods'
+          ? GuideKeys.podDetailTargetKey
+          : widget.resource == 'nodes'
+              ? GuideKeys.nodeDetailTargetKey
+              : null,
       title: Text(lang.metadata),
       tiles: [
         SettingsTile(
@@ -559,11 +624,14 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         title = lang.data;
         final secret = IoK8sApiCoreV1Secret.fromJson(resp.body);
         tiles = buildSecretDetailSectionTiels(context, secret, langCode);
+        break;
+
       case "pods":
         title = lang.spec;
         final pod = IoK8sApiCoreV1Pod.fromJson(resp.body);
         tiles = buildPodDetailSectionTiels(
             context, pod?.spec, pod?.status, langCode);
+        break;
 
       case "daemonsets":
         title = lang.spec;
@@ -576,6 +644,7 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         } else {
           tiles = buildPodDetailSectionTiels(context, spec, null, langCode);
         }
+        break;
 
       case "deployments":
         title = lang.spec;
@@ -588,6 +657,7 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         } else {
           tiles = buildPodDetailSectionTiels(context, spec, null, langCode);
         }
+        break;
 
       case "statefulsets":
         title = lang.spec;
@@ -600,6 +670,7 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         } else {
           tiles = buildPodDetailSectionTiels(context, spec, null, langCode);
         }
+        break;
 
       case "replicasets":
         title = lang.spec;
@@ -613,6 +684,7 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         } else {
           tiles = buildPodDetailSectionTiels(context, spec, null, langCode);
         }
+        break;
 
       case "endpoints":
         title = lang.subsets;
@@ -642,11 +714,25 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
         } else {
           tiles = [SettingsTile(title: emptyWidget)];
         }
+        break;
 
       case "services":
         title = lang.services;
         final svc = IoK8sApiCoreV1Service.fromJson(resp.body);
         tiles = buildServicesTiles(context, svc?.spec, svc?.status, langCode);
+        break;
+
+      case "events":
+        title = lang.events;
+        final evt = IoK8sApiCoreV1Event.fromJson(resp.body);
+        tiles = buildEventsDetailSectionTiles(context, evt, langCode);
+        break;
+
+      case "persistentvolumes":
+        title = lang.pvs;
+        final pv = IoK8sApiCoreV1PersistentVolume.fromJson(resp.body);
+        tiles = buildPersistentVolumeDetailTiles(context, pv, langCode);
+        break;
 
       case "namespaces":
         final ns = IoK8sApiCoreV1Namespace.fromJson(resp.body);
@@ -659,6 +745,7 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
             zhLen: 45,
           ),
         ];
+        break;
 
       case "serviceaccounts":
         title = lang.service_accounts;
@@ -677,6 +764,33 @@ class _ResourceDetailsPageState extends State<ResourceDetailsPage> {
             zhLen: 48,
           ),
         ];
+        break;
+
+      case "nodes":
+        title = lang.nodes;
+        final node = IoK8sApiCoreV1Node.fromJson(resp.body);
+        tiles = buildNodeDetailSectionTiles(
+            context, node?.spec, node?.status, langCode);
+        break;
+
+      case "persistentvolumeclaims":
+        title = lang.pvcs;
+        final pvc = IoK8sApiCoreV1PersistentVolumeClaim.fromJson(resp.body);
+        tiles = buildPVCDetailSectionTiles(context, pvc, langCode);
+        break;
+
+      case "storageclass":
+      case "storageclasses":
+        title = lang.spec;
+        final sc = IoK8sApiStorageV1StorageClass.fromJson(resp.body);
+        tiles = buildStorageClassDetailSectionTiles(context, sc, langCode);
+        break;
+
+      case "customresourcedefinitions":
+        title = lang.spec;
+        final crd = IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition.fromJson(resp.body);
+        tiles = buildCrdDetailSectionTiles(context, crd, langCode);
+        break;
 
       default:
         tiles = [SettingsTile(title: buildingWidget)];
